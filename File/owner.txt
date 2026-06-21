@@ -1,0 +1,4 @@
+4;omio;19;bd;9.0;100.0;250.0;al naser
+2;fuad;19;Bangladeshi;1.0;100.0;400.0;fcb
+1;Ratul;22;Bangladeshi;100.0;100.0;500.0;psg
+3;Asad;21;bd;10.0;100.0;300.0;man city

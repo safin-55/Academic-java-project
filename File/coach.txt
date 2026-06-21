@@ -1,0 +1,2 @@
+3;Tite;61;brazil;2.0;2.0;8;copa;psg
+2;Pep Gardiola;60;spain;5.0;5.0;20;champions league;man city

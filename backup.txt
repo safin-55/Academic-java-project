@@ -1,0 +1,252 @@
+ Scanner sc=new Scanner(System.in);
+        Scanner in=new Scanner(System.in);
+        Scanner in2=new Scanner(System.in);
+        System.out.print("Welcome to Bugi management...");
+        System.out.println();
+        TeamList aa=new TeamList();
+        
+        
+        while(true){
+            System.out.println("............Enter a command...........");
+            System.out.println("1/Create a team.");
+            System.out.println("2/Add a player");
+            System.out.println("3/Remove a player");
+            System.out.println("4/Add a coach");
+            System.out.println("5/Remove a coach");
+            System.out.println("6/Add owner");
+            System.out.println("7/Remove owner");
+            System.out.println("8/Show by designation");
+            System.out.println("9/show owner");
+            int p=sc.nextInt();
+            
+            switch (p) {
+        //Create a team
+                case 1:
+                System.out.print("Enter a name: ");
+                String na= in.nextLine();
+                aa.insert(new Team(na));
+                break;
+
+        //Add a player
+                case 2:
+                System.out.print("Enter the clubs name: ");
+                String cName=in.nextLine();
+                
+                System.out.print("Enter Players name: ");
+                String pName=in.nextLine();
+                
+                System.out.print("Enter Players Id: ");
+                int pId=in.nextInt();
+
+                System.out.print("Enter Players age: ");
+                int pAge=sc.nextInt();
+
+                System.out.print("Enter Players nation: ");
+                String pNation=in2.nextLine();
+                
+                System.out.print("Enter Players salary: ");
+                double pSalary=sc.nextDouble();
+                
+                
+                System.out.print("Enter Players joining Day: ");
+                int pJoiningDay=sc.nextInt();
+                System.out.print("Enter Players joining Month: ");
+                int pJoiningMonth=sc.nextInt();
+                System.out.print("Enter Players joining Year: ");
+                int pJoiningYear=sc.nextInt();
+                
+                System.out.print("Enter Players agreement years: ");
+                double pAgreement=sc.nextDouble();
+                
+                System.out.print("Enter Players jersey number: ");
+                int pJerseyNumber=sc.nextInt();
+                
+                System.out.print("Enter Players position: ");
+                String pPosition=in2.nextLine();
+                
+                System.out.print("Enter Players leg: ");
+                String pLeg=in2.nextLine();
+                
+                System.out.print("Enter Players height: ");
+                double pHeight=sc.nextDouble();
+                
+                System.out.print("Enter Players prev.club: ");
+                String pPrevClub=in.nextLine();
+                
+                System.out.print("Enter Players total goal: ");
+                int pGoal=sc.nextInt();
+
+                aa.getTeam(cName).insert(new Player(pName, pAge, pNation, pSalary, new Date(pJoiningDay,pJoiningMonth,pJoiningYear), pAgreement, pJerseyNumber, pPosition, pLeg, pHeight, pPrevClub, pGoal,pId));
+                break;
+            //Remove a player
+                case 3:
+                System.out.print("Enter the clubs name: ");
+                String reClubName=in.nextLine();
+
+                System.out.print("Enter the players name: ");
+                String rePlayerName=in.nextLine();
+                aa.getTeam(reClubName).removeByName(rePlayerName);
+                break;
+                
+            //Add a coach
+                case 4:
+                System.out.print("Enter the clubs name: ");
+                String acNc=in.nextLine();
+                
+                System.out.print("Enter the Coachs name: ");
+                String acN =in.nextLine();
+
+                System.out.print("Enter the Coachs Id: ");
+                int acId =in.nextInt();
+
+                System.out.print("Enter Coachs age: ");
+                int cAge=sc.nextInt();
+
+                System.out.print("Enter Coachs nation: ");
+                String cNation=in.nextLine();
+                
+                System.out.print("Enter Coachs salary: ");
+                double cSalary=sc.nextDouble();
+                
+                
+                System.out.print("Enter Coachs joining Day: ");
+                int cJoiningDay=sc.nextInt();
+                System.out.print("Enter Coachs joining Month: ");
+                int cJoiningMonth=sc.nextInt();
+                System.out.print("Enter Coachs joining Year: ");
+                int cJoiningYear=sc.nextInt();
+                
+                System.out.print("Enter Coachs agreement years: ");
+                double cAgreement=sc.nextDouble();
+                
+                System.out.print("Enter Coachs experience: ");
+                int cExperience=sc.nextInt();
+                
+                System.out.print("Enter Coachs achievements: ");
+                String cAchievements=in.nextLine();
+
+                aa.getTeam(acNc).insertCoach(new Coach(acN, cAge, cNation, cSalary, new Date(cJoiningDay,cJoiningMonth,cJoiningYear),cAgreement,cExperience,cAchievements,acId));
+                break;
+                
+            //Remove a coach
+                case 5:
+                System.out.print("Enter the club name: ");
+                String reClName=in.nextLine();
+
+                aa.getTeam(reClName).removeCoach();
+                break;
+                
+            //add a owner
+                case 6:
+                System.out.print("Enter the clubs name: ");
+                String acoNc=in.nextLine();
+                
+                System.out.print("Enter the club owners name: ");
+                String cOName =in.nextLine();
+
+                System.out.print("Enter the club owners Id: ");
+                int cOId =in.nextInt();
+
+                System.out.print("Enter the club owners age: ");
+                int cOAge =sc.nextInt();
+                
+                System.out.print("Enter the club owners nation: ");
+                String cONation =in.nextLine();
+                
+                System.out.print("Enter the club owners salary: ");
+                double cOSalary =sc.nextDouble();
+                
+                System.out.print("Enter the club owners joining day: ");
+                int cOJoinDay =sc.nextInt();
+                System.out.print("Enter the club owners joining month: ");
+                int cOJoinMonth =sc.nextInt();
+                System.out.print("Enter the club owners joining year: ");
+                int cOJoinYear =sc.nextInt();
+                
+                System.out.print("Enter the club owners investment: ");
+                double cOInvestment =sc.nextDouble();
+
+
+                aa.getTeam(acoNc).insertOwner(new Owner(cOName,cOAge,cONation,cOSalary,new Date(cOJoinDay, cOJoinMonth, cOJoinYear),0,cOInvestment,cOId));
+                break;
+
+                case 7:
+                System.out.print("Enter the clubs name: ");
+                String reacoNc=in.nextLine();
+                
+                System.out.print("Enter the club owners name: ");
+                String reacoN =in.nextLine();
+                aa.getTeam(reacoNc).removeByName(reacoN);
+                break;
+            //show by designation
+                case 8:
+                System.out.print("Enter the clubs name: ");
+                String cSh=in.nextLine();
+                System.out.print("Enter the designation: ");
+                String des=in.nextLine();
+                System.out.print("Showing "+des+" of club: " + cSh);
+                if(des=="player"){
+                    System.out.println("Enter Players name: ");
+                    String ppla=in.nextLine();
+                    aa.getTeam(cSh).getPlayerByName(ppla);
+                }
+                else if(des=="coach"){
+                    aa.getTeam(cSh).getCoach();
+                }
+                else if(des=="owner"){
+                    aa.getTeam(cSh).getOwner();
+                }
+                break;
+
+                case 9:
+                System.out.print("Enter the clubs name: ");
+                String coSh=in.nextLine();
+                System.out.print("Showing owner of club: " + coSh);
+                aa.getTeam(coSh).getOwner();
+                break;
+
+                default:
+                System.out.print("Command invalid");
+                break;
+            }
+        }
+
+
+
+
+
+
+        public ArrayList <String> gTeams(){
+        try {
+            Scanner sc = new Scanner(new File("./File/teams.txt"));
+            ArrayList <String> t=new ArrayList<>();
+            ArrayList <String> t2 = new ArrayList<>();
+            t2.add("al naser");
+
+            while (sc.hasNextLine()) {
+                String line = sc.nextLine();
+
+                String cols[] = line.split(";");
+                t.add(cols[3]);
+            }
+        
+
+            for(int i=0; i<t.size();i++){
+                int flag=0;
+                for(int j=0; j<t2.size();j++){
+                    if(t.get(i).equals(t2.get(j))){
+                        flag++;
+                    }
+                }
+                if(flag==0){
+                    t2.add(t.get(i));
+                }
+            }
+            sc.close();
+            return t;
+        }
+        catch (FileNotFoundException e) {
+            System.out.println("File not found: " + e.getMessage());
+            return null;
+        }
+    }
